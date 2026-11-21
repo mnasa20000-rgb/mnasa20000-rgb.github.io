@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyPrinterTurbo 무료로 쇼츠 만들기</title>
+<meta name="description" content="대본 한 줄을 넣으면 한국어 음성, 자막, 무료 영상, 배경음악까지 붙은 세로 쇼츠가 나오는 오픈소스">
+<meta property="og:title" content="MoneyPrinterTurbo 무료로 쇼츠 만들기">
+<meta property="og:description" content="대본 한 줄을 넣으면 한국어 음성, 자막, 무료 영상, 배경음악까지 붙은 세로 쇼츠가 나오는 오픈소스">
+<meta property="og:url" content="https://mnasa20000-rgb.github.io/claude/money-printer-turbo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { --primary:#7A2E3A; --bg:#F8F4F0; --text:#1E1A1B; --muted:#5E5457; --line:#E6DEDA; --code:#EFE8E4; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:'IBM Plex Sans','IBM Plex Sans KR',sans-serif; line-height:1.7; }
+main { max-width:680px; margin:0 auto; padding:48px 16px 64px; }
+h1,h2,h3 { font-family:'Space Grotesk','IBM Plex Sans KR',sans-serif; font-weight:600; line-height:1.3; }
+h1 { font-size:30px; margin:8px 0 12px; }
+h2 { font-size:21px; margin:48px 0 12px; padding-top:24px; border-top:1px solid var(--line); }
+h3 { font-size:17px; margin:24px 0 8px; }
+p, li { max-width:68ch; }
+a { color:var(--primary); font-weight:600; }
+.kicker { font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.04em; color:var(--primary); text-decoration:none; }
+.lead { color:var(--muted); margin:0 0 8px; }
+.meta { color:var(--muted); font-size:14px; }
+pre { position:relative; background:var(--code); border-radius:8px; padding:16px; overflow-x:auto; font-size:14px; line-height:1.5; }
+code { font-family:ui-monospace,'Cascadia Code',Consolas,monospace; font-size:.92em; }
+p code, li code { background:var(--code); padding:1px 4px; border-radius:4px; }
+.copy { position:absolute; top:8px; right:8px; font:600 12px 'IBM Plex Sans KR',sans-serif; color:var(--primary);
+        background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:4px 8px; cursor:pointer;
+        transition:background-color 180ms ease-out; }
+.copy:hover { background:#fff; }
+table { border-collapse:collapse; width:100%; font-size:15px; margin:16px 0; }
+th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+blockquote { margin:16px 0; padding:0 16px; border-left:3px solid var(--primary); color:var(--text); }
+.card { display:block; padding:16px 0; border-top:1px solid var(--line); text-decoration:none; color:var(--text); }
+.card strong { color:var(--primary); font-family:'Space Grotesk','IBM Plex Sans KR',sans-serif; font-size:18px; }
+.card span { display:block; color:var(--muted); font-weight:400; }
+footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+<a class="kicker" href="https://mnasa20000-rgb.github.io/claude/">CLAUDE SKILL GUIDE</a>
+<h1>MoneyPrinterTurbo 무료로 쇼츠 만들기</h1>
+<p class="lead">대본 한 줄을 넣으면 한국어 음성, 자막, 무료 영상, 배경음악까지 붙은 세로 쇼츠가 나오는 오픈소스</p>
+<p class="meta">2026-11-22 직접 설치해서 확인</p>
+<h2>한 줄 요약</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>하는 일</td>
+<td>주제나 대본을 넣으면 음성, 장면 영상, 자막, 배경음악을 묶어 mp4 한 편으로 만든다</td>
+</tr>
+<tr>
+<td>비용</td>
+<td>0원 (무료 음성 + Pixabay 무료 영상)</td>
+</tr>
+<tr>
+<td>걸린 시간</td>
+<td>22초 세로 영상 한 편에 약 4분 (그래픽카드 약한 노트북 기준)</td>
+</tr>
+<tr>
+<td>공식 저장소</td>
+<td><a href="https://github.com/harry0703/MoneyPrinterTurbo">harry0703/MoneyPrinterTurbo</a> · MIT 라이선스</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 설치 (윈도우)</h2>
+<p>파이썬 패키지 이름은 <code>mpt</code> 입니다. 이름이 비슷한 다른 패키지가 있으니 이 이름 그대로 설치하세요.
+파이썬 버전이 꼬이지 않게 <code>uv</code> 로 따로 설치하는 방법이 가장 깔끔했습니다.</p>
+<pre><code>winget install astral-sh.uv
+</code></pre>
+<pre><code>uv tool install --python 3.12 mpt
+</code></pre>
+<p>터미널을 새로 열고 아래가 나오면 설치된 것입니다.</p>
+<pre><code>mpt cli --help
+</code></pre>
+<h2>2. 무료 영상 키 넣기</h2>
+<p>장면 영상은 무료 스톡 사이트에서 가져옵니다. 2026년 11월 22일 기준 <strong>Pexels 는 새 API 키 발급이 멈춰 있어서</strong> Pixabay 를 썼습니다.</p>
+<ol>
+<li><a href="https://pixabay.com/api/docs/">pixabay.com/api/docs</a> 에서 가입하고 로그인하면 같은 페이지 <code>key</code> 줄에 내 키가 보입니다.</li>
+<li>아래 명령으로 설정 화면을 엽니다.</li>
+</ol>
+<pre><code>mpt webui
+</code></pre>
+<ol>
+<li>오른쪽 위 <strong>설정 → 소재 소스 설정 → 스톡 영상 API</strong> 를 <code>Pixabay</code> 로 바꾸고 키를 붙여 넣습니다.</li>
+</ol>
+<h2>3. 한국어 음성과 자막</h2>
+<ul>
+<li>음성은 키 없이 쓰는 무료 음성(Edge TTS)에 한국어 목소리가 있습니다: <code>ko-KR-SunHiNeural-Female</code>(선희), <code>ko-KR-InJoonNeural-Male</code>(인준), <code>ko-KR-HyunsuMultilingualNeural-Male</code>(현수).</li>
+<li>기본으로 들어 있는 자막 글꼴에는 <strong>한글이 없습니다.</strong> 한글 글꼴 파일(예: IBM Plex Sans KR, Noto Sans KR)을 mpt 설치 폴더의 <code>app\_assets\resource\fonts</code> 에 복사하고 <code>--font-name</code> 으로 그 파일 이름을 지정하세요.</li>
+<li>무료 음성을 수익 영상에 써도 되는지는 마이크로소프트 약관을 직접 확인하세요.</li>
+</ul>
+<h2>4. 영상 한 편 만들기</h2>
+<p>대본을 직접 넣으면 AI 모델 키가 없어도 됩니다. 장면 검색어는 영어로 구체적으로 줄수록 엉뚱한 장면이 줄어듭니다.</p>
+<pre><code>mpt cli --video-subject &quot;비 오는 날 집에서 하기 좋은 일&quot; --video-script &quot;비 오는 날, 집에서 하기 좋은 일 세 가지. 첫째, 따뜻한 차 한 잔과 함께 미뤄 둔 책 읽기.&quot; --video-terms &quot;rain window,cozy tea,reading book&quot; --video-language ko-KR --voice-name ko-KR-SunHiNeural-Female --video-source pixabay --video-aspect 9:16 --bgm-type random --subtitle-enabled --font-name IBMPlexSansKR-Bold.ttf
+</code></pre>
+<p>끝나면 마지막 줄에 <code>final-1.mp4</code> 경로가 나옵니다.</p>
+<h2>5. 써 보니</h2>
+<ul>
+<li>좋은 점: 대본만 있으면 음성, 자막, 화면 전환, 배경음악이 한 번에 붙습니다. 명령 한 줄이라 예약 작업에 넣기 쉽습니다.</li>
+<li>아쉬운 점: 무료 음성은 조금 딱딱합니다. 장면이 주제와 어긋날 때가 있고, Pixabay 에는 AI 로 만든 영상도 섞여 있습니다.</li>
+<li>돈이 나가는 영상 생성 서비스는 따로 확인 옵션을 켜야만 쓰게 되어 있어서, 기본값으로 쓰면 요금이 나가지 않습니다.</li>
+</ul>
+<h2>6. 클로드 코드에 맡기기</h2>
+<p>설치가 번거로우면 클로드 코드에 이렇게 보내세요.</p>
+<pre><code>MoneyPrinterTurbo 를 이 PC에 설치해 줘. 공식 패키지 mpt 를 uv 로 Python 3.12 에 설치하고, 스톡 영상은 Pixabay, 음성은 무료 Edge TTS 한국어 목소리로 쓰게 해 줘. API 키는 내가 설정 화면에 직접 넣을게. 한글 자막 글꼴도 넣어 줘.
+</code></pre>
+<footer>
+  인스타그램 <a href="https://www.instagram.com/lankingup/">@lankingup</a> 에서 클로드 스킬을 직접 설치해 써 보고 정리합니다.
+  Anthropic 과 관계없는 개인 기록이고, 설치 명령은 각 공식 저장소 기준입니다.
+</footer>
+</main>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = '복사';
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(pre.innerText.replace(/복사(됨)?$/, '').trim()).then(function () {
+      b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1500);
+    });
+  });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>
