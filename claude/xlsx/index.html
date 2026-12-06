@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic 공식 xlsx 스킬로 엑셀 일 시키기</title>
+<meta name="description" content="엑셀 파일을 만들고 고치고 정리하되, 계산은 수식으로 남기고 수식 오류가 없는지 검사까지 하는 Anthropic 공식 스킬">
+<meta property="og:title" content="Anthropic 공식 xlsx 스킬로 엑셀 일 시키기">
+<meta property="og:description" content="엑셀 파일을 만들고 고치고 정리하되, 계산은 수식으로 남기고 수식 오류가 없는지 검사까지 하는 Anthropic 공식 스킬">
+<meta property="og:url" content="https://mnasa20000-rgb.github.io/claude/xlsx/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { --primary:#7A2E3A; --bg:#F8F4F0; --text:#1E1A1B; --muted:#5E5457; --line:#E6DEDA; --code:#EFE8E4; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:'IBM Plex Sans','IBM Plex Sans KR',sans-serif; line-height:1.7; }
+main { max-width:680px; margin:0 auto; padding:48px 16px 64px; }
+h1,h2,h3 { font-family:'Space Grotesk','IBM Plex Sans KR',sans-serif; font-weight:600; line-height:1.3; }
+h1 { font-size:30px; margin:8px 0 12px; }
+h2 { font-size:21px; margin:48px 0 12px; padding-top:24px; border-top:1px solid var(--line); }
+h3 { font-size:17px; margin:24px 0 8px; }
+p, li { max-width:68ch; }
+a { color:var(--primary); font-weight:600; }
+.kicker { font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:.04em; color:var(--primary); text-decoration:none; }
+.lead { color:var(--muted); margin:0 0 8px; }
+.meta { color:var(--muted); font-size:14px; }
+pre { position:relative; background:var(--code); border-radius:8px; padding:16px; overflow-x:auto; font-size:14px; line-height:1.5; }
+code { font-family:ui-monospace,'Cascadia Code',Consolas,monospace; font-size:.92em; }
+p code, li code { background:var(--code); padding:1px 4px; border-radius:4px; }
+.copy { position:absolute; top:8px; right:8px; font:600 12px 'IBM Plex Sans KR',sans-serif; color:var(--primary);
+        background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:4px 8px; cursor:pointer;
+        transition:background-color 180ms ease-out; }
+.copy:hover { background:#fff; }
+table { border-collapse:collapse; width:100%; font-size:15px; margin:16px 0; }
+th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+blockquote { margin:16px 0; padding:0 16px; border-left:3px solid var(--primary); color:var(--text); }
+.card { display:block; padding:16px 0; border-top:1px solid var(--line); text-decoration:none; color:var(--text); }
+.card strong { color:var(--primary); font-family:'Space Grotesk','IBM Plex Sans KR',sans-serif; font-size:18px; }
+.card span { display:block; color:var(--muted); font-weight:400; }
+footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+<a class="kicker" href="https://mnasa20000-rgb.github.io/claude/">CLAUDE SKILL GUIDE</a>
+<h1>Anthropic 공식 xlsx 스킬로 엑셀 일 시키기</h1>
+<p class="lead">엑셀 파일을 만들고 고치고 정리하되, 계산은 수식으로 남기고 수식 오류가 없는지 검사까지 하는 Anthropic 공식 스킬</p>
+<p class="meta">2026-12-06 직접 설치해서 확인</p>
+<h2>한 줄 요약</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>하는 일</td>
+<td>.xlsx, .xlsm, .csv, .tsv 파일을 새로 만들거나 고치고, 지저분한 표를 정리하고, 형식을 바꾼다</td>
+</tr>
+<tr>
+<td>비용</td>
+<td>스킬 자체는 무료 (클로드 사용료는 따로)</td>
+</tr>
+<tr>
+<td>공식 저장소</td>
+<td><a href="https://github.com/anthropics/skills">anthropics/skills</a> · xlsx 스킬은 Apache 2.0 라이선스(2026-11-06부터) · 2026-12-06 기준 별 204,846개</td>
+</tr>
+<tr>
+<td>스킬 원문</td>
+<td><a href="https://github.com/anthropics/skills/blob/main/skills/xlsx/SKILL.md">skills/xlsx/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2>1. 설치</h2>
+<h3>클로드 코드</h3>
+<p>클로드 코드 안에서 한 줄씩 입력합니다. 공식 README 에 적힌 명령 그대로입니다.</p>
+<pre><code>/plugin marketplace add anthropics/skills
+</code></pre>
+<pre><code>/plugin install document-skills@anthropic-agent-skills
+</code></pre>
+<p><code>document-skills</code> 에는 엑셀(xlsx)과 함께 워드(docx), 파워포인트(pptx), PDF 스킬이 같이 들어 있습니다.</p>
+<h3>Claude.ai</h3>
+<p>README 에 따르면 이 스킬들은 Claude.ai 유료 요금제에서 이미 쓸 수 있습니다. 따로 설치할 것이 없습니다.</p>
+<h2>2. 쓰는 법</h2>
+<p>설치한 뒤에는 말로 시키면 됩니다. 파일 이름을 대충 말해도 스킬이 붙도록 만들어져 있습니다.</p>
+<pre><code>xlsx 스킬로 월별 매출 입력 칸과 합계·전월 대비 증감률이 수식으로 계산되는 엑셀을 만들어 줘.
+</code></pre>
+<pre><code>다운로드 폴더의 거래내역.csv 에서 빈 줄과 중복 행을 지우고, 머리글을 한 줄로 정리해서 xlsx 로 저장해 줘.
+</code></pre>
+<h2>3. 스킬이 지키는 규칙</h2>
+<p>공식 문서(SKILL.md)에 적힌 내용입니다.</p>
+<ul>
+<li><strong>결과값 대신 수식.</strong> 합계를 계산해서 숫자로 넣지 않고 <code>=SUM(B2:B9)</code> 처럼 수식으로 넣습니다. 입력값을 바꾸면 다시 계산됩니다.</li>
+<li><strong>수식 오류 0개.</strong> 저장한 뒤 <code>recalc.py</code> 로 LibreOffice 에서 다시 계산하고, 오류가 남아 있으면 넘기지 않습니다.</li>
+<li><strong>기존 파일은 기존 규칙대로.</strong> 남이 만든 파일을 고칠 때는 그 파일의 서식과 입력 칸을 따르고, 있던 수식은 건드리지 않습니다.</li>
+<li><strong>가정과 직접 넣은 숫자는 표시.</strong> 셀 메모나 옆 칸에 출처나 근거를 적습니다.</li>
+<li><strong>재무 모델 색 규칙.</strong> 따로 말하지 않으면 직접 넣은 값은 파란 글자, 수식은 검은 글자, 다른 시트 연결은 초록 글자로 씁니다.</li>
+</ul>
+<h2>4. 주의할 점</h2>
+<ul>
+<li><strong>XLOOKUP, FILTER, SORT, UNIQUE 는 쓰지 않습니다.</strong> 검사에 쓰는 LibreOffice 가 계산하지 못해서, 스킬이 <code>INDEX</code>/<code>MATCH</code> 같은 예전 함수로 바꿔 씁니다. 최신 함수가 꼭 필요하면 엑셀에서 직접 고치세요.</li>
+<li><strong>수식 검사에는 LibreOffice 가 필요합니다.</strong> 문서에 의존 프로그램으로 openpyxl, pandas, markitdown, LibreOffice 가 적혀 있습니다.</li>
+<li><strong>오류가 없다고 숫자가 맞는 것은 아닙니다.</strong> 공식 문서도 범위가 한 칸 어긋난 수식은 오류 없이 틀린 숫자를 낸다고 경고합니다. 결과 숫자는 한 번 직접 확인하세요.</li>
+<li><strong>원본 파일의 도형·슬라이서는 저장하면 사라질 수 있습니다.</strong> 중요한 파일은 복사본으로 시키세요.</li>
+<li><strong>기본 글꼴은 Arial, Times New Roman 같은 글꼴입니다.</strong> 원하는 글꼴이 있으면 처음에 말해 두세요.</li>
+<li>README 에는 이 저장소 스킬이 시연·학습용이라 실제 업무에 쓰기 전에 직접 시험해 보라는 안내가 있습니다.</li>
+</ul>
+<h2>5. 공식 링크</h2>
+<ul>
+<li>저장소: <a href="https://github.com/anthropics/skills">github.com/anthropics/skills</a></li>
+<li>스킬이란: <a href="https://support.claude.com/en/articles/12512176-what-are-skills">What are skills?</a></li>
+<li>Claude.ai 에서 쓰기: <a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Using skills in Claude</a></li>
+</ul>
+<footer>
+  인스타그램 <a href="https://www.instagram.com/lankingup/">@lankingup</a> 에서 클로드 스킬을 직접 설치해 써 보고 정리합니다.
+  Anthropic 과 관계없는 개인 기록이고, 설치 명령은 각 공식 저장소 기준입니다.
+</footer>
+</main>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = '복사';
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(pre.innerText.replace(/복사(됨)?$/, '').trim()).then(function () {
+      b.textContent = '복사됨'; setTimeout(function () { b.textContent = '복사'; }, 1500);
+    });
+  });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>
